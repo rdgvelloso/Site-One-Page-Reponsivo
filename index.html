@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercearia e Assados São José</title>
+</head>
+<body>
+    <h1>O sabor da tradição e a praticidade que o seu dia a dia merece, no coração de Araras.</h1>
+    
+    <section class="historia">
+        <h2>Nossa História</h2>
+        <p>Bem-vindo à Mercearia São José! Há mais de seis décadas, somos parte do seu bairro, oferecendo produtos de qualidade com o atendimento acolhedor que só um negócio familiar possui. Nascemos da paixão por servir bem e facilitar a rotina da nossa comunidade, unindo a conveniência de um mercado completo com o sabor inconfundível da nossa cozinha artesanal. Para nós, cada cliente que entra pela porta é um vizinho e um amigo. Nosso compromisso é garantir que sua despensa esteja sempre cheia e o seu almoço de domingo seja inesquecível.</p>
+    </section>
+
+    <section class="variedades">
+        <h2>Tudo o que você precisa, pertinho de casa!</h2>
+        <p>Trabalhamos com uma seleção rigorosa de produtos para abastecer sua casa com praticidade e economia. Em nossas prateleiras, você encontra:</p>
+        
+        <ul>
+            <li><strong>Hortifrúti Fresquinho:</strong> Frutas, legumes e verduras selecionados diariamente, direto do produtor para a sua mesa.</li>
+            <li><strong>Padaria e Frios:</strong> Pães sempre macios, queijos, presuntos e uma linha completa de laticínios para o seu café da manhã.</li>
+            <li><strong>Bebidas Geladas:</strong> Cervejas, refrigerantes, sucos e águas, sempre na temperatura ideal para o seu consumo.</li>
+            <li><strong>Mercearia Completa:</strong> Grãos, massas, óleos, enlatados, além de uma seção dedicada a itens de higiene pessoal e produtos de limpeza.</li>
+            <li><strong>Conveniência e Doces:</strong> Biscoitos, chocolates, salgadinhos e utilidades domésticas de última hora.</li>
+        </ul>
+    </section>
+
+    <section class="assados">
+        <h2>Os Tradicionais Assados de Domingo</h2>
+        <p>O sabor que já virou tradição na mesa dos ararenses. Todo domingo, preparamos assados suculentos, temperados com a nossa receita secreta de família e assados com perfeição. É a opção ideal para você curtir a família e o final de semana sem se preocupar com o fogão.</p>
+
+        <p><strong>Cardápio de Domingo:</strong></p>
+
+        <ul>
+            <li><strong>Frango Assado com Batatas:</strong> Crocante por fora, macio por dentro e acompanhado de batatas coradas ao molho do próprio assado.</li>
+            <li><strong>Costela Bovina:</strong> Assadas lentamente no bafo, desmanchando na boca.</li>
+            <li><strong>Joelho de Porco (Eisbein):</strong> O clássico absoluto, com aquela pele à pururuca que todo mundo adora.</li>
+            <li><strong>Acompanhamentos Caseiros:</strong> Nossa famosa maionese de batata, farofa rica com bacon e um salpicão fresquinho.</li>
+        </ul>
+        <caption>Todos os itens vem com acompanhamento</caption>
+    </section>
+
+    <article class="cardapio">
+        <h2>Assados</h2>
+        <table border="1" class="tabela_assados">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Frango Assado com batatas</td>
+                    <td>R$ <span id="it_frango_valor">30</span></td>
+                </tr>
+                <tr>
+                    <td>Costela Bovina</td>
+                    <td>R$ <span id="it_costela_valor">55</span></td>
+                </tr>
+                <tr>
+                    <td>Cupim</td>
+                    <td>R$ <span id="it_cupim_valor">45</span></td>
+                </tr>
+                <tr>
+                    <td>Joelho de Porco (Eisbein)</td>
+                    <td>R$ <span id="it_joelho_valor">35</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <caption>Todos os itens vem com acompanhamento</caption>
+    </article>
+    
+    <h2>Reserve seu pedido:</h2>
+    <form>
+        <label for="item">Item:</label>
+        <select name="item" id="item">
+            <option value=""></option>
+            <option value="it_frango">Frango Assado com Batatas</option>
+            <option value="it_costela">Costela Bovina</option>
+            <option value="it_cupim">Cupim</option>
+            <option value="it_joelho">Joelho de Porco (Eisbein)</option>
+        </select>
+
+        <br>
+        <label for="qtde_item">Quantidade:</label>
+        <input type="number" name="qtde_item" id="qtde_item">
+
+        <br>
+        <button type="button" id="btnAddItem">Adicionar</button>
+
+    </form>
+
+    <aside class="carrinho">
+        <h3>Carrinho</h3>
+        <table border="1" class="tabela_carrinho">
+            <thead>
+                <th>Qtd</th>
+                <th>Item</th>
+            </thead>
+            <tbody id="tab_carrinho">
+
+            </tbody>
+        </table>
+
+        <form>
+            <button type="button" id="btnFinalizarCompra">Finalizar Compra</button>
+        </form>
+    </aside>
+
+    <script>
+        const listaDeCompras = [];
+
+        var btnAddItem = document.getElementById("btnAddItem");
+
+        btnAddItem.addEventListener("click",  function(){
+            let item = document.getElementById("item").value;
+            let qtde = Number(document.getElementById("qtde_item").value);
+            let nomeProduto = "";
+            var valor = 0;
+
+            if(item == "it_frango"){
+                valor = Number(document.getElementById("it_frango_valor").textContent);
+                nomeProduto = "Frango Assado com Batatas";
+            }
+            else if(item == "it_costela"){
+                valor = Number(document.getElementById("it_costela_valor").textContent);
+                nomeProduto = "Costela Bovina";
+            }
+            else if(item == "it_cupim"){
+                valor = Number(document.getElementById("it_cupim_valor").textContent);
+                nomeProduto = "Cupim";
+            }
+            else if(item == "it_joelho"){
+                valor = Number(document.getElementById("it_joelho_valor").textContent);
+                nomeProduto = "Joelho de Porco (Eisbein)";
+            }
+            else if(item == "" || qtde <= 0){
+                window.alert("Nenhum item selecionado\nVerifique se o item e a quantidade foram preenchidos corretamente");
+                document.getElementById("item").value = "";
+                document.getElementById("qtde_item").value = "";
+                document.getElementById("item").focus();
+                return;
+            }
+
+            console.log(`${qtde}x ${item} - R\$${valor*qtde}`);
+            
+            let tabela = document.getElementById("tab_carrinho");
+            let linha = document.createElement("tr");
+            let td_item = document.createElement("td");
+            let td_qtde = document.createElement("td");
+
+            td_qtde.textContent = qtde;
+            td_item.textContent = nomeProduto;
+
+            linha.appendChild(td_qtde);
+            linha.appendChild(td_item);
+            tabela.appendChild(linha);
+
+            listaDeCompras.push({
+                produto: nomeProduto,
+                quantidade: qtde,
+                valorUnitario: valor,
+                subtotal: valor*qtde
+            });
+
+            /* Quando termina de adicionar o produto, esse bloco serve para zerar os valores preenchidos */
+            document.getElementById("item").value = "";
+            document.getElementById("qtde_item").value = "";
+            document.getElementById("item").focus();
+        });
+
+
+    </script>
+</body>
+</html>
