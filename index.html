@@ -88,7 +88,7 @@
         <input type="number" name="qtde_item" id="qtde_item">
 
         <br>
-        <button type="button" id="btnAddItem">Adicionar</button>
+        <button type="submit" id="btnAddItem">Adicionar</button>
 
     </form>
 
@@ -98,29 +98,70 @@
             <thead>
                 <th>Qtd</th>
                 <th>Item</th>
+                <th>Valor</th>
             </thead>
             <tbody id="tab_carrinho">
 
             </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Total: R$ <span id="total_compra">0</span></td>
+                </tr>
+            </tfoot>
         </table>
 
         <form>
-            <button type="button" id="btnFinalizarCompra">Finalizar Compra</button>
+            <button type="submit" id="btnFinalizarCompra">Finalizar Compra</button>
         </form>
     </aside>
+
+    <footer>
+        <h3>Venha nos Visitar</h3>
+        <p>Estamos localizados em um ponto de fácil acesso para garantir que suas compras sejam rápidas e tranquilas.</p>
+        <p>Endereço: Rua das Orquídeas, 120 - Jardim Cândida, Araras - SP.</p>
+
+        <table border="1">
+            <caption>Horário de Funcionamento:</caption>
+            <tr>
+                <td>Segunda a Sábado:</td>
+                <td>07h00 às 20h00</td>
+            </tr>
+            <tr>
+                <td>Domingos e Feriados:</td>
+                <td>07h00 às 14h00</td>
+            </tr>
+        </table>
+
+        <caption><strong>Atenção:</strong> A retirada dos assados de domingo acontece das 10h30 às 13h30. Recomendamos fazer sua reserva antecipada!</caption>
+        <p>Telefone: (19) 1234-5678 | Email: info@merceariaassados.com.br</p>
+    </footer>
 
     <script>
         const listaDeCompras = [];
 
         var btnAddItem = document.getElementById("btnAddItem");
 
-        btnAddItem.addEventListener("click",  function(){
+        btnAddItem.addEventListener("click",  function(event){
+            event.preventDefault(); // Impede o envio do formulário
             let item = document.getElementById("item").value;
             let qtde = Number(document.getElementById("qtde_item").value);
             let nomeProduto = "";
             var valor = 0;
 
-            if(item == "it_frango"){
+            if(item == ""){
+                window.alert("Nenhum item selecionado\nVerifique se o item foi selecionado");
+                document.getElementById("item").value = "";
+                document.getElementById("qtde_item").value = "";
+                document.getElementById("item").focus();
+                return;
+            }
+            else if(qtde <= 0 || isNaN(qtde)){
+                window.alert("Quantidade inválida\nVerifique se a quantidade é maior que 0");
+                document.getElementById("qtde_item").value = "";
+                document.getElementById("qtde_item").focus();
+                return;
+            }
+            else if(item == "it_frango"){
                 valor = Number(document.getElementById("it_frango_valor").textContent);
                 nomeProduto = "Frango Assado com Batatas";
             }
@@ -136,13 +177,6 @@
                 valor = Number(document.getElementById("it_joelho_valor").textContent);
                 nomeProduto = "Joelho de Porco (Eisbein)";
             }
-            else if(item == "" || qtde <= 0){
-                window.alert("Nenhum item selecionado\nVerifique se o item e a quantidade foram preenchidos corretamente");
-                document.getElementById("item").value = "";
-                document.getElementById("qtde_item").value = "";
-                document.getElementById("item").focus();
-                return;
-            }
 
             console.log(`${qtde}x ${item} - R\$${valor*qtde}`);
             
@@ -150,12 +184,15 @@
             let linha = document.createElement("tr");
             let td_item = document.createElement("td");
             let td_qtde = document.createElement("td");
+            let td_valor = document.createElement("td");
 
             td_qtde.textContent = qtde;
             td_item.textContent = nomeProduto;
+            td_valor.textContent = `R$${valor*qtde}`;
 
             linha.appendChild(td_qtde);
             linha.appendChild(td_item);
+            linha.appendChild(td_valor);
             tabela.appendChild(linha);
 
             listaDeCompras.push({
@@ -171,6 +208,32 @@
             document.getElementById("item").focus();
         });
 
+        for(item of listaDeCompras){
+            console.log(`${item.quantidade}x ${item.produto} - R\$${item.subtotal}`);
+
+        }
+
+        
+        var btnFinalizarCompra = document.getElementById("btnFinalizarCompra");
+        btnFinalizarCompra.addEventListener("click", function(event){
+            event.preventDefault(); // Impede o envio do formulário
+            
+            let total = 0;
+
+            if(listaDeCompras.length == 0){
+                window.alert("Nenhum item adicionado ao carrinho\nVerifique se algum item foi adicionado");
+                document.getElementById("item").focus();
+                return;
+            }
+            else{
+                for(item of listaDeCompras){
+                    total += item.subtotal;
+                }
+                document.getElementById("total_compra").textContent = total;
+                window.alert(`Total da compra: R$${total}`);
+            }
+        });
+        
 
     </script>
 </body>
