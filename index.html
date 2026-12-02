@@ -55,7 +55,7 @@
                 <li><strong>Joelho de Porco (Eisbein):</strong> O clássico absoluto, com aquela pele à pururuca que todo mundo adora.</li>
                 <li><strong>Acompanhamentos Caseiros:</strong> Nossa famosa maionese de batata, farofa rica com bacon e um salpicão fresquinho.</li>
             </ul>
-            <caption>Todos os itens vem com acompanhamento</caption>
+            <p class="aviso">Todos os itens vem com acompanhamento</p>
         </section>
 
         <section id="cardapio" class="cardapio">
@@ -86,28 +86,32 @@
                     </tr>
                 </tbody>
             </table>
-            <caption>Todos os itens vem com acompanhamento</caption>
+            <p class="aviso">Todos os itens vem com acompanhamento</p>
         </section>
 
-        <h2>Reserve seu pedido:</h2>
-        <form>
-            <label for="item">Item:</label>
-            <select name="item" id="item">
-                <option value=""></option>
-                <option value="it_frango">Frango Assado com Batatas</option>
-                <option value="it_costela">Costela Bovina</option>
-                <option value="it_cupim">Cupim</option>
-                <option value="it_joelho">Joelho de Porco (Eisbein)</option>
-            </select>
+        <section id="reserva" class="reserva">
+            
+            <h2>Reserve seu pedido:</h2>
+            <form>
+                <label for="item">Item:</label>
+                <select name="item" id="item">
+                    <option value=""></option>
+                    <option value="it_frango">Frango Assado com Batatas</option>
+                    <option value="it_costela">Costela Bovina</option>
+                    <option value="it_cupim">Cupim</option>
+                    <option value="it_joelho">Joelho de Porco (Eisbein)</option>
+                </select>
 
-            <br>
-            <label for="qtde_item">Quantidade:</label>
-            <input type="number" name="qtde_item" id="qtde_item">
+                <br>
+                <label for="qtde_item">Quantidade:</label>
+                <input type="number" name="qtde_item" id="qtde_item">
 
-            <br>
-            <button type="submit" id="btnAddItem">Adicionar</button>
+                <br>
+                <button type="submit" id="btnAddItem">Adicionar</button>
 
-        </form>
+            </form>
+
+        </section>
 
         <aside id="carrinho" class="carrinho">
             <h3>Carrinho</h3>
@@ -131,8 +135,9 @@
                 <button type="submit" id="btnFinalizarCompra">Finalizar Compra</button>
             </form>
         </aside>
+    </main>
 
-        <footer id="contato" class="contato">
+    <footer id="contato" class="contato">
             <h3>Venha nos Visitar</h3>
             <p>Estamos localizados em um ponto de fácil acesso para garantir que suas compras sejam rápidas e tranquilas.</p>
                 
@@ -152,11 +157,10 @@
                 <h3>Horário de Funcionamento</h3>
                 <p>Segunda a Sábado: 07h00 às 20h00</p>
                 <p>Domingos e Feriados: 07h00 às 14h00</p>
-                <caption><strong>Atenção:</strong> A retirada dos assados de domingo acontece das 10h30 às 13h30. Recomendamos fazer sua reserva antecipada!</caption>
+                <p class="aviso"><strong>Atenção:</strong> A retirada dos assados de domingo acontece das 10h30 às 13h30. Recomendamos fazer sua reserva antecipada!</p>
             </div>
             
         </footer>
-    </main>
 
     <script>
         const listaDeCompras = [];
