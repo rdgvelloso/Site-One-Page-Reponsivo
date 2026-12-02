@@ -8,7 +8,8 @@
 </head>
 <body>
     <header>
-        <h1>O sabor da tradição e a praticidade que o seu dia a dia merece, no coração de Araras.</h1>
+        <h1>Mercearia e Assados São José</h1>
+        <h3>O sabor da tradição e a praticidade que o seu dia a dia merece, no coração de Araras.</h3>
     </header>
 
     <nav>
@@ -127,7 +128,8 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="3">Total: R$ <span id="total_compra">0</span></td>
+                        <td colspan="2">Total</td>
+                        <td>R$ <span id="total_compra">0</span></td>
                     </tr>
                 </tfoot>
             </table>
@@ -166,6 +168,8 @@
     <script>
         const listaDeCompras = [];
 
+        var total=0;
+
         var btnAddItem = document.getElementById("btnAddItem");
 
         btnAddItem.addEventListener("click",  function(event){
@@ -191,18 +195,22 @@
             else if(item == "it_frango"){
                 valor = Number(document.getElementById("it_frango_valor").textContent);
                 nomeProduto = "Frango Assado com Batatas";
+                total = total + (qtde*valor);
             }
             else if(item == "it_costela"){
                 valor = Number(document.getElementById("it_costela_valor").textContent);
                 nomeProduto = "Costela Bovina";
+                total = total + (qtde*valor);
             }
             else if(item == "it_cupim"){
                 valor = Number(document.getElementById("it_cupim_valor").textContent);
                 nomeProduto = "Cupim";
+                total = total + (qtde*valor);
             }
             else if(item == "it_joelho"){
                 valor = Number(document.getElementById("it_joelho_valor").textContent);
                 nomeProduto = "Joelho de Porco (Eisbein)";
+                total = total + (qtde*valor);
             }
 
             console.log(`${qtde}x ${item} - R\$${valor*qtde}`);
@@ -233,6 +241,7 @@
             document.getElementById("item").value = "";
             document.getElementById("qtde_item").value = "";
             document.getElementById("item").focus();
+            document.getElementById("total_compra").textContent = total;
         });
 
         for(item of listaDeCompras){
@@ -245,7 +254,7 @@
         btnFinalizarCompra.addEventListener("click", function(event){
             event.preventDefault(); // Impede o envio do formulário
             
-            let total = 0;
+            //let total = 0;
 
             if(listaDeCompras.length == 0){
                 window.alert("Nenhum item adicionado ao carrinho\nVerifique se algum item foi adicionado");
@@ -253,11 +262,7 @@
                 return;
             }
             else{
-                for(item of listaDeCompras){
-                    total += item.subtotal;
-                }
-                document.getElementById("total_compra").textContent = total;
-                window.alert(`Total da compra: R$${total}`);
+                window.alert(`Pedido aceito,\nTotal da compra: R$${total}`);
             }
         });
         
