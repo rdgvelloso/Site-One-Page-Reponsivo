@@ -1,0 +1,185 @@
+:root {
+  /* 60% - Fundos e Respiro */
+  --cor-fundo-principal: #F8F5EE;
+  --cor-fundo-secundario: #EFE9DC;
+
+  /* 30% - Identidade da Marca */
+  --cor-primaria-verde: #224B34;
+  --cor-secundaria-oliva: #4A5D23;
+
+  /* 10% - Destaques e Ações */
+  --cor-destaque-dourado: #C69C4B;
+  --cor-acao-terracota: #A04324;
+  --cor-acao-terracota-hover: #82351B;
+
+  /* Tipografia e Bordas */
+  --cor-texto-principal: #232624;
+  --cor-texto-claro: #F8F5EE;
+  --cor-borda-suave: #D8D0C1;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  line-height: 1.6;
+}
+
+/* Topo e Navegação */
+header {
+  background-color: var(--cor-primaria-verde);
+  color: var(--cor-texto-claro);
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+  border-bottom: 1px solid rgba(198, 156, 75, 0.35);
+}
+
+nav {
+  background-color: var(--cor-primaria-verde);
+  border-bottom: 3px solid var(--cor-destaque-dourado);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--cor-destaque-dourado);
+}
+
+/* Fachada */
+.fachada img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 4px solid var(--cor-destaque-dourado);
+}
+
+/* Alternância das Seções */
+.historia,
+.assados {
+  background-color: var(--cor-fundo-principal);
+  padding: 3rem 1.5rem;
+}
+
+.variedades,
+.cardapio {
+  background-color: var(--cor-fundo-secundario);
+  padding: 3rem 1.5rem;
+}
+
+h2 {
+  color: var(--cor-primaria-verde);
+  border-bottom: 2px solid var(--cor-destaque-dourado);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+.variedades strong,
+.assados strong {
+  color: var(--cor-secundaria-oliva);
+}
+
+/* Tabelas (Cardápio e Carrinho) */
+.tabela_assados,
+.tabela_carrinho {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda-suave);
+}
+
+.tabela_assados thead {
+  background-color: var(--cor-primaria-verde);
+  color: var(--cor-texto-claro);
+}
+
+.tabela_carrinho thead {
+  background-color: var(--cor-secundaria-oliva);
+  color: var(--cor-texto-claro);
+}
+
+.tabela_assados th,
+.tabela_assados td,
+.tabela_carrinho th,
+.tabela_carrinho td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cor-borda-suave);
+  text-align: left;
+}
+
+.tabela_assados tbody tr:nth-child(even) {
+  background-color: var(--cor-fundo-principal);
+}
+
+.tabela_carrinho tfoot {
+  background-color: var(--cor-fundo-secundario);
+  font-weight: bold;
+}
+
+/* Card do Carrinho e Botões de Ação */
+.carrinho {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda-suave);
+  border-top: 4px solid var(--cor-destaque-dourado);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.carrinho h3 {
+  color: var(--cor-primaria-verde);
+  margin-top: 0;
+}
+
+#btnAddItem,
+#btnFinalizarCompra {
+  background-color: var(--cor-acao-terracota);
+  color: var(--cor-texto-claro);
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#btnAddItem:hover,
+#btnFinalizarCompra:hover {
+  background-color: var(--cor-acao-terracota-hover);
+}
+
+/* Rodapé */
+.contato {
+  background-color: var(--cor-primaria-verde);
+  color: var(--cor-texto-claro);
+  padding: 3rem 1.5rem;
+  border-top: 4px solid var(--cor-destaque-dourado);
+}
+
+.contato h3 {
+  color: var(--cor-destaque-dourado);
+}
+
+.aviso-retirada {
+  background-color: rgba(198, 156, 75, 0.16);
+  border-left: 4px solid var(--cor-destaque-dourado);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
