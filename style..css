@@ -244,24 +244,3 @@ select{
   border-radius: 4px;
 }
 
-
-/* Site para desktop */
-@media (min-width: 768px) {
-  .container-main{
-    max-width: 1200px;
-    margin: auto;
-    width: 75%;
-  }
-
-  .container-contato{
-    max-width: 1200px;
-    margin: auto;
-    width: 750%;
-  }
-  .mapa {
-    width: 350px;     /* Faz o mapa ocupar 100% dos 400px do container */
-    height: 250px;   /* Diminui a altura do mapa (ex: de 450px para 250px) */
-    border-radius: 8px; /* Opcional: arredonda as bordas para combinar com os cards */
-    display: block;
-  }
-}

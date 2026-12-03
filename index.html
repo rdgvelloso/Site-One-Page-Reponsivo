@@ -60,81 +60,83 @@
             <p class="aviso">Todos os itens vem com acompanhamento</p>
         </section>
 
-        <section id="cardapio" class="cardapio">
-            <h2>Assados</h2>
-            <table border="1" class="tabela_assados">
-                <thead>
-                    <tr>
+        <section id="container-cardapio" class="container-cardapio">
+            <section id="cardapio" class="cardapio">
+                <h2>Assados</h2>
+                <table border="1" class="tabela_assados">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Frango Assado com batatas</td>
+                            <td>R$ <span id="it_frango_valor">30</span></td>
+                        </tr>
+                        <tr>
+                            <td>Costela Bovina</td>
+                            <td>R$ <span id="it_costela_valor">55</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cupim</td>
+                            <td>R$ <span id="it_cupim_valor">45</span></td>
+                        </tr>
+                        <tr>
+                            <td>Joelho de Porco (Eisbein)</td>
+                            <td>R$ <span id="it_joelho_valor">35</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="aviso"><strong>Atenção:</strong> A retirada dos assados de domingo acontece das 10h30 às 13h30. Recomendamos fazer sua reserva antecipada!</p>
+            </section>
+
+            <section id="reserva" class="reserva">
+                <h2>Reserve seu pedido:</h2>
+                <form>
+                    <label for="item">Item:</label>
+                    <select name="item" id="item">
+                        <option value=""></option>
+                        <option value="it_frango">Frango Assado com Batatas</option>
+                        <option value="it_costela">Costela Bovina</option>
+                        <option value="it_cupim">Cupim</option>
+                        <option value="it_joelho">Joelho de Porco (Eisbein)</option>
+                    </select>
+
+                    <br>
+                    <label for="qtde_item">Quantidade:</label>
+                    <input type="number" name="qtde_item" id="qtde_item">
+
+                    <br>
+                    <button type="submit" id="btnAddItem">Adicionar</button>
+                </form>
+            </section>
+
+            <aside id="carrinho" class="carrinho">
+                <h3>Carrinho</h3>
+                <table border="1" class="tabela_carrinho">
+                    <thead>
+                        <th>Qtd</th>
                         <th>Item</th>
                         <th>Valor</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Frango Assado com batatas</td>
-                        <td>R$ <span id="it_frango_valor">30</span></td>
-                    </tr>
-                    <tr>
-                        <td>Costela Bovina</td>
-                        <td>R$ <span id="it_costela_valor">55</span></td>
-                    </tr>
-                    <tr>
-                        <td>Cupim</td>
-                        <td>R$ <span id="it_cupim_valor">45</span></td>
-                    </tr>
-                    <tr>
-                        <td>Joelho de Porco (Eisbein)</td>
-                        <td>R$ <span id="it_joelho_valor">35</span></td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="aviso"><strong>Atenção:</strong> A retirada dos assados de domingo acontece das 10h30 às 13h30. Recomendamos fazer sua reserva antecipada!</p>
+                    </thead>
+                    <tbody id="tab_carrinho">
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Total</td>
+                            <td>R$<span id="total_compra">0</span></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <form>
+                    <button type="submit" id="btnFinalizarCompra">Finalizar Compra</button>
+                </form>
+            </aside>
         </section>
-
-        <section id="reserva" class="reserva">
-            <h2>Reserve seu pedido:</h2>
-            <form>
-                <label for="item">Item:</label>
-                <select name="item" id="item">
-                    <option value=""></option>
-                    <option value="it_frango">Frango Assado com Batatas</option>
-                    <option value="it_costela">Costela Bovina</option>
-                    <option value="it_cupim">Cupim</option>
-                    <option value="it_joelho">Joelho de Porco (Eisbein)</option>
-                </select>
-
-                <br>
-                <label for="qtde_item">Quantidade:</label>
-                <input type="number" name="qtde_item" id="qtde_item">
-
-                <br>
-                <button type="submit" id="btnAddItem">Adicionar</button>
-            </form>
-        </section>
-
-        <aside id="carrinho" class="carrinho">
-            <h3>Carrinho</h3>
-            <table border="1" class="tabela_carrinho">
-                <thead>
-                    <th>Qtd</th>
-                    <th>Item</th>
-                    <th>Valor</th>
-                </thead>
-                <tbody id="tab_carrinho">
-
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2">Total</td>
-                        <td>R$ <span id="total_compra">0</span></td>
-                    </tr>
-                </tfoot>
-            </table>
-
-            <form>
-                <button type="submit" id="btnFinalizarCompra">Finalizar Compra</button>
-            </form>
-        </aside>
     </main>
 
     <footer id="contato" class="contato">
