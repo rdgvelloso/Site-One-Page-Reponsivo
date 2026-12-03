@@ -18,6 +18,10 @@
   --cor-borda-suave: #D8D0C1;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background-color: var(--cor-fundo-principal);
@@ -38,7 +42,7 @@ header {
   display: block;
   margin: 0 auto;
   border: 2px solid var(--cor-destaque-dourado);
-  border-radius: 8px;
+  border-radius: 200px;
 }
 
 nav {
