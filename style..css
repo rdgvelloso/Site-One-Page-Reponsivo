@@ -181,6 +181,15 @@ h2 {
   margin-top: 0;
 }
 
+input,
+select{
+  padding: 0.5rem;
+  border: 1px solid var(--cor-secundaria-oliva);
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 #btnAddItem,
 #btnFinalizarCompra {
   background-color: var(--cor-acao-terracota);
