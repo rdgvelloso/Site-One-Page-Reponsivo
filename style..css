@@ -28,7 +28,7 @@ body {
 /* Topo e Navegação */
 header {
   background-color: var(--cor-primaria-verde);
-  padding: 1.5rem 1rem 1rem;
+  padding: 0.5rem 1rem 1rem;
   border-bottom: 1px solid rgba(198, 156, 75, 0.35);
 }
 
@@ -211,8 +211,14 @@ h2 {
   color: var(--cor-destaque-dourado);
 }
 
+.container-mapa {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .mapa {
-  width: 350px;     /* Faz o mapa ocupar 100% dos 400px do container */
+  width: auto;     /* Faz o mapa ocupar 100% dos 400px do container */
   height: 250px;   /* Diminui a altura do mapa (ex: de 450px para 250px) */
   border-radius: 8px; /* Opcional: arredonda as bordas para combinar com os cards */
   display: block;
