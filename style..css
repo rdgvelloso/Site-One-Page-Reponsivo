@@ -83,8 +83,12 @@ nav a:hover {
   display: block;
   text-align: center;
   font-size: 1.2rem;
-  margin: 1rem auto;
-  margin-top: -2.5rem;
+  margin: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border-bottom: 2px solid var(--cor-destaque-dourado);
+  border-top: 2px solid var(--cor-destaque-dourado);
+  border-radius: 8px;
   max-width: 800px;
   color: var(--cor-primaria-verde);
   font-weight: 600;
@@ -100,6 +104,11 @@ nav a:hover {
 .variedades,
 .cardapio {
   background-color: var(--cor-fundo-secundario);
+  padding: 3rem 1.5rem;
+}
+
+.reserva{
+  background-color: var(--cor-fundo-principal);
   padding: 3rem 1.5rem;
 }
 
@@ -195,9 +204,38 @@ h2 {
   color: var(--cor-destaque-dourado);
 }
 
-.aviso-retirada {
+.mapa {
+  width: 350px;     /* Faz o mapa ocupar 100% dos 400px do container */
+  height: 250px;   /* Diminui a altura do mapa (ex: de 450px para 250px) */
+  border-radius: 8px; /* Opcional: arredonda as bordas para combinar com os cards */
+  display: block;
+}
+
+.aviso {
   background-color: rgba(198, 156, 75, 0.16);
   border-left: 4px solid var(--cor-destaque-dourado);
   padding: 0.75rem 1rem;
   border-radius: 4px;
+}
+
+
+/* Site para desktop */
+@media (min-width: 768px) {
+  .container-main{
+    max-width: 1200px;
+    margin: auto;
+    width: 750%;
+  }
+
+  .container-contato{
+    max-width: 1200px;
+    margin: auto;
+    width: 750%;
+  }
+  .mapa {
+    width: 350px;     /* Faz o mapa ocupar 100% dos 400px do container */
+    height: 250px;   /* Diminui a altura do mapa (ex: de 450px para 250px) */
+    border-radius: 8px; /* Opcional: arredonda as bordas para combinar com os cards */
+    display: block;
+  }
 }
