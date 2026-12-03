@@ -71,6 +71,13 @@ nav a:hover {
 }
 
 /* Fachada */
+.fachada{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .fachada img {
   width: 100%;
   max-height: 460px;
@@ -84,14 +91,13 @@ nav a:hover {
   text-align: center;
   font-size: 1.2rem;
   margin: 0.5rem;
-  padding: 0.5rem;
-  margin-top: 0.5rem;
+  padding: 0.7rem;
   border-bottom: 2px solid var(--cor-destaque-dourado);
   border-top: 2px solid var(--cor-destaque-dourado);
   border-radius: 8px;
-  max-width: 800px;
   color: var(--cor-primaria-verde);
   font-weight: 600;
+  max-width: 400px;
 }
 
 /* Alternância das Seções */
@@ -185,6 +191,7 @@ h2 {
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  margin-top: 1rem;
 }
 
 #btnAddItem:hover,
@@ -224,7 +231,7 @@ h2 {
   .container-main{
     max-width: 1200px;
     margin: auto;
-    width: 750%;
+    width: 75%;
   }
 
   .container-contato{
